@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Work+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --primary: #E60028;
+    --primary-hover: #B3001F;
+    --background-base: #F4F5F7;
+    --surface: #FFFFFF;
+    --surface-secondary: #F9FAFB;
+    --border: #E5E7EB;
+    --text-primary: #111827;
+    --text-secondary: #4B5563;
+    --text-tertiary: #9CA3AF;
+    --sidebar-bg: #1F2937;
+    --sidebar-text: #F3F4F6;
+    --sidebar-active-bg: #E60028;
+    --sidebar-active-text: #FFFFFF;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #DC2626;
+}
+
+body {
+    margin: 0;
+    font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--background-base);
+    color: var(--text-primary);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+}
+
+code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+@layer base {
+    :root {
+        --background: 0 0% 96%;
+        --foreground: 220 15% 10%;
+        --card: 0 0% 100%;
+        --card-foreground: 220 15% 10%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 220 15% 10%;
+        --primary: 352 100% 45%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 220 15% 96%;
+        --secondary-foreground: 220 15% 10%;
+        --muted: 220 15% 96%;
+        --muted-foreground: 220 10% 45%;
+        --accent: 220 15% 96%;
+        --accent-foreground: 220 15% 10%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 220 15% 90%;
+        --input: 220 15% 90%;
+        --ring: 352 100% 45%;
+        --chart-1: 352 100% 45%;
+        --chart-2: 160 60% 45%;
+        --chart-3: 220 70% 50%;
+        --chart-4: 43 74% 66%;
+        --chart-5: 27 87% 67%;
+        --radius: 0.25rem;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/* Sidebar styles */
+.sidebar {
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-text);
+}
+
+.sidebar-item {
+    transition: all 0.2s ease;
+}
+
+.sidebar-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-item.active {
+    background-color: var(--sidebar-active-bg);
+    color: var(--sidebar-active-text);
+}
+
+/* Button primary override */
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Card styles */
+.card-bank {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+}
+
+.card-bank:hover {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border-color: #D1D5DB;
+}
+
+/* Table styles */
+.table-bank th {
+    background-color: var(--sidebar-bg);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+.table-bank td {
+    border-bottom: 1px solid var(--border);
+}
+
+/* Amount formatting */
+.amount-positive {
+    color: var(--success);
+}
+
+.amount-negative {
+    color: var(--danger);
+}
+
+/* Status badges */
+.status-effectue {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #059669;
+}
+
+.status-en_cours {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: #D97706;
+}
+
+.status-refuse {
+    background-color: rgba(220, 38, 38, 0.1);
+    color: #DC2626;
+}
+
+/* Focus states */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    ring: 2px;
+    ring-color: rgba(230, 0, 40, 0.2);
+    border-color: var(--primary);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background-base);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--text-tertiary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Print styles for RIB */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+}
+
+
